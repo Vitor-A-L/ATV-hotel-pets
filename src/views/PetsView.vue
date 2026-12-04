@@ -1,26 +1,29 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
+import { consultarApi } from '@/services/hotelApi';
 
 const pets = ref([]);
 const tutores = ref([]);
-
-const API_URL = 'http://localhost:3000';
+const erro = ref('');
 
 async function carregarDados() {
-  const respostaPets = await fetch(`${API_URL}/pets`);
-  pets.value = await respostaPets.json();
-
-  const respostaTutores = await fetch(`${API_URL}/tutores`);
-  tutores.value = await respostaTutores.json();
-  console.log('PETS - ', pets.value);
-  console.log('TUTORES - ', tutores.value);
+  try {
+    const [listaPets, listaTutores] = await Promise.all([
+      consultarApi('/pets'),
+      consultarApi('/tutores'),
+    ]);
+    pets.value = listaPets;
+    tutores.value = listaTutores;
+  } catch {
+    erro.value = 'Não foi possível carregar os pets e seus tutores.';
+  }
 }
 onMounted(carregarDados);
 
-function nomeDoTutor(tutorId) {''
+function nomeDoTutor(tutorId) {
   for (const tutor of tutores.value) {
-    if (tutor.id === tutorId) {
+    if (String(tutor.id) === String(tutorId)) {
       return tutor.nome;
     }
   }
@@ -35,7 +38,8 @@ function nomeDoTutor(tutorId) {''
         Listagem dos Pets cadastrados no sistema.
       </p>
     </header>
-    <table class="table table-striped table-hover">
+    <p v-if="erro" class="alert alert-danger" role="alert">{{ erro }}</p>
+    <table v-else class="table table-striped table-hover">
       <thead>
         <tr>
           <th>ID</th>

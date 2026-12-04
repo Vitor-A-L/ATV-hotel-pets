@@ -12,7 +12,8 @@ público ao qual se destina.
 - Vue Router;
 - Bootstrap 5;
 - Bootstrap Icons;
-- Axios.
+- Axios;
+- FastAPI.
 
 ## Pré-requisitos
 
@@ -82,6 +83,32 @@ npm run lint
 npm run build
 npm run preview
 ```
+
+### API do Hotel de Pets
+
+Na raiz do projeto, crie um ambiente Python e inicie o FastAPI. Use estes comandos no Windows.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload
+```
+
+Use a [documentação interativa](http://127.0.0.1:8000/docs) para testar os endpoints.
+
+| Operação | Método e rota |
+| --- | --- |
+| Listar tutores | `GET /tutores` |
+| Listar pets | `GET /pets` |
+| Consultar tutor por ID | `GET /tutores/{id}` |
+| Consultar pet por ID | `GET /pets/{id}` |
+
+As consultas por ID retornam HTTP 404 quando o registro não existe.
+`main.py` define as rotas e `database.py` lê os dados do arquivo `db.json`.
+
+O Vue usa o FastAPI para as consultas. Para cadastrar pets e tutores ou excluir
+tutores pela interface, inicie também o JSON Server em outro terminal com
+`npm run api`. Os dois servidores usam o mesmo arquivo de dados.
 
 ## Estrutura do projeto
 

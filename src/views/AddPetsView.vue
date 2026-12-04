@@ -110,6 +110,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
+import { consultarApi } from '@/services/hotelApi';
 
 const router = useRouter();
 const API_URL = 'http://localhost:3000';
@@ -124,13 +125,7 @@ const novoPet = ref({
 
 async function carregarTutores() {
   try {
-    const resposta = await fetch(`${API_URL}/tutores`);
-
-    if (!resposta.ok) {
-      throw new Error();
-    }
-
-    tutores.value = await resposta.json();
+    tutores.value = await consultarApi('/tutores');
   } catch {
     erro.value = 'Não foi possível carregar os tutores.';
   }

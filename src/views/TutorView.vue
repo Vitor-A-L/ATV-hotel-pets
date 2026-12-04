@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
+import { consultarApi } from '@/services/hotelApi';
 
 const API_URL = 'http://localhost:3000';
 const tutores = ref([]);
@@ -10,11 +11,7 @@ async function carregarTutores() {
   erro.value = '';
 
   try {
-    const resposta = await fetch(`${API_URL}/tutores`);
-    if (!resposta.ok) {
-      throw new Error('Não foi possível carregar os tutores.');
-    }
-    tutores.value = await resposta.json();
+    tutores.value = await consultarApi('/tutores');
   } catch {
     erro.value = 'Não foi possível carregar os tutores.';
   }
