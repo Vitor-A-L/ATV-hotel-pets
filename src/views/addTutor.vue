@@ -1,8 +1,8 @@
 <script setup>
 import { ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
+import { cadastrarNaApi } from '@/services/hotelApi';
 
-const API_URL = 'http://localhost:3000';
 const router = useRouter();
 const novoTutor = ref({
   nome: '',
@@ -14,16 +14,7 @@ async function salvarTutor() {
   erro.value = '';
 
   try {
-    const resposta = await fetch(`${API_URL}/tutores`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(novoTutor.value),
-    });
-    if (!resposta.ok) {
-      throw new Error('Não foi possível cadastrar o tutor.');
-    }
+    await cadastrarNaApi('/tutores', novoTutor.value);
     await router.push('/tutores');
   } catch {
     erro.value = 'Não foi possível cadastrar o tutor.';

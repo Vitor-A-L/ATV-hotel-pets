@@ -1,9 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { consultarApi } from '@/services/hotelApi';
+import { consultarApi, excluirNaApi } from '@/services/hotelApi';
 
-const API_URL = 'http://localhost:3000';
 const tutores = ref([]);
 const erro = ref('');
 
@@ -25,12 +24,7 @@ async function excluirTutor(id) {
   erro.value = '';
 
   try {
-    const resposta = await fetch(`${API_URL}/tutores/${id}`, {
-      method: 'DELETE',
-    });
-    if (!resposta.ok) {
-      throw new Error('Não foi possível excluir o tutor.');
-    }
+    await excluirNaApi(`/tutores/${encodeURIComponent(id)}`);
     await carregarTutores();
   } catch {
     erro.value = 'Não foi possível excluir o tutor.';

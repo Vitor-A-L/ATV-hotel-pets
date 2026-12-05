@@ -102,13 +102,16 @@ Use a [documentação interativa](http://127.0.0.1:8000/docs) para testar os end
 | Listar pets | `GET /pets` |
 | Consultar tutor por ID | `GET /tutores/{id}` |
 | Consultar pet por ID | `GET /pets/{id}` |
+| Criar tutor | `POST /tutores` |
+| Criar pet | `POST /pets` |
 
 As consultas por ID retornam HTTP 404 quando o registro não existe.
-`main.py` define as rotas e `database.py` lê os dados do arquivo `db.json`.
+Nos cadastros, envie `nome` e `telefone` para o tutor ou `nome`, `especie` e
+`tutorId` para o pet. Um cadastro bem-sucedido retorna HTTP 201 com o registro
+criado. Se o tutor do pet não existir, a API retorna HTTP 404.
 
-O Vue usa o FastAPI para as consultas. Para cadastrar pets e tutores ou excluir
-tutores pela interface, inicie também o JSON Server em outro terminal com
-`npm run api`. Os dois servidores usam o mesmo arquivo de dados.
+`main.py` define as rotas e `database.py` lê e grava os registros no `db.json`.
+Para usar a interface, inicie o Vue com `npm run dev` em outro terminal.
 
 ## Estrutura do projeto
 

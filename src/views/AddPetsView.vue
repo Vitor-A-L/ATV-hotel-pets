@@ -110,10 +110,9 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
-import { consultarApi } from '@/services/hotelApi';
+import { cadastrarNaApi, consultarApi } from '@/services/hotelApi';
 
 const router = useRouter();
-const API_URL = 'http://localhost:3000';
 const tutores = ref([]);
 const erro = ref('');
 const salvando = ref(false);
@@ -145,18 +144,7 @@ async function salvarPet() {
   salvando.value = true;
 
   try {
-    const resposta = await fetch(`${API_URL}/pets`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(novoPet.value),
-    });
-
-    if (!resposta.ok) {
-      throw new Error();
-    }
-
+    await cadastrarNaApi('/pets', novoPet.value);
     await router.push('/pets');
   } catch {
     erro.value = 'Não foi possível salvar o pet. Tente novamente.';
